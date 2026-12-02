@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>JUNET Security Test</title>
+  <title>JUNET Licensing Security Test</title>
 
   <style>
     body {
@@ -17,7 +17,7 @@
     }
 
     .panel {
-      max-width: 420px;
+      max-width: 480px;
       margin: auto;
       padding: 30px;
       border: 1px solid #41483b;
@@ -29,8 +29,10 @@
     }
 
     #result {
+      white-space: pre-wrap;
       overflow-wrap: anywhere;
-      line-height: 1.6;
+      text-align: left;
+      line-height: 1.7;
     }
   </style>
 
@@ -38,8 +40,7 @@
     async function captchaSuccess(token) {
       const result = document.getElementById("result");
 
-      result.style.color = "#f5f3eb";
-      result.textContent = "Verifying with server...";
+      result.textContent = "Running security tests...";
 
       try {
         const response = await fetch(
@@ -50,31 +51,30 @@
               "Content-Type": "application/json"
             },
             body: JSON.stringify({
-              turnstile_token: token
+              turnstile_token: token,
+              requester_name: "JUNET Security Test",
+              email: "licensing-test@example.com",
+              organization: "Test Organization",
+              country: "Bangladesh",
+              intended_use: "Editorial publication",
+              message: "Security verification only.",
+              photo_id: "3edcb9da-5eea-4574-8861-365b7b699036"
             })
           }
         );
 
         const data = await response.json();
 
-        if (
-          response.ok &&
-          data.captcha_verified === true
-        ) {
-          result.style.color = "#4ade80";
-          result.textContent =
-            "Server verification successful!";
-        } else {
-          result.style.color = "#f87171";
-          result.textContent =
-            "HTTP " + response.status + ": " +
-            (data.error || data.message ||
-              "Verification failed");
-        }
+        result.style.color =
+          response.ok ? "#4ade80" : "#f87171";
+
+        result.textContent =
+          "HTTP " + response.status + "\n\n" +
+          JSON.stringify(data, null, 2);
+
       } catch {
         result.style.color = "#f87171";
-        result.textContent =
-          "Server connection failed.";
+        result.textContent = "Server connection failed.";
       }
     }
   </script>
@@ -88,8 +88,8 @@
 <body>
   <div class="panel">
     <h1>JUNET</h1>
-    <h3>Security Verification</h3>
-    <p>Cloudflare Turnstile Test</p>
+    <h3>Licensing Security Test</h3>
+    <p>Echoes of Ancient Bengal</p>
 
     <div
       class="cf-turnstile"
@@ -98,9 +98,7 @@
       data-callback="captchaSuccess">
     </div>
 
-    <p id="result">
-      Waiting for verification...
-    </p>
+    <pre id="result">Waiting for verification...</pre>
   </div>
 </body>
 </html>
