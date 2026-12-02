@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>JUNET Security Test</title>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <style>
+    body {
+      background: #111510;
+      color: #f5f3eb;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .panel {
+      max-width: 420px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #41483b;
+      border-radius: 16px;
+    }
+    .cf-turnstile {
+      margin: 25px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <h1>JUNET</h1>
+    <h3>Security Verification</h3>
+    <p>Cloudflare Turnstile Test</p>
+
+    <div class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGc7hQp1m2Cl60H5"
+      data-theme="dark"
+      data-callback="captchaSuccess">
+    </div>
+
+    <p id="result">Waiting for verification...</p>
+  </div>
+
+  <script>
+    function captchaSuccess(token) {
+      document.getElementById("result").textContent =
+        "CAPTCHA completed successfully.";
+    }
+  </script>
+
+</body>
+</html>
