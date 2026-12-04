@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           git archive HEAD | tar -x -C _site
-          rm -rf _site/.github _site/generate_sitemap.py
+          rm -rf _site/.github _site/generate_sitemap.py _site/captcha-test.html _site/connection-test.html _site/README.txt
           python3 generate_sitemap.py _site/sitemap.xml
 
       - name: Verify deployment files
@@ -41,9 +41,10 @@ jobs:
           git rev-parse HEAD
           echo "Website files:"
           ls -lah _site
-          echo "CAPTCHA page version:"
-          grep -n "requester_name" _site/captcha-test.html
-          grep -n "Licensing Security Test" _site/captcha-test.html
+          test -f _site/assets/app.js
+          test -f _site/assets/style.css
+          test -f _site/googlee323ece2df53d4e7.html
+          python3 -c "import xml.etree.ElementTree as E; E.parse('_site/sitemap.xml')"
 
       - uses: actions/upload-pages-artifact@v3
         with:
