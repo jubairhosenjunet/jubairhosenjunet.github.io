@@ -21,6 +21,8 @@ def generate(rows,path):
         if image:
             i=ET.SubElement(u,'{'+IMG+'}image'); ET.SubElement(i,'{'+IMG+'}loc').text=image
     entry(SITE)
+    for page in ("places.html", "films.html", "publications.html", "about.html", "licensing.html", "contact.html"):
+        entry(SITE+page)
     for row in rows:
         ident=str(uuid.UUID(row['id'])); image=row.get('image_url') or ''
         if not image.startswith(BASE+'/storage/v1/object/public/junet-photos/'): continue

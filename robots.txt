@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /connection-test.html
+Disallow: /captcha-test.html
 
 Sitemap: https://jubairhosenjunet.github.io/sitemap.xml

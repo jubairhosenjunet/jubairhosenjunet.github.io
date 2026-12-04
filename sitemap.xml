@@ -1,6 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jubairhosenjunet.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/places.html</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/films.html</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/publications.html</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/about.html</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/licensing.html</loc>
+  </url>
+  <url>
+    <loc>https://jubairhosenjunet.github.io/contact.html</loc>
   </url>
 </urlset>
