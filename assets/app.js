@@ -57,7 +57,7 @@ async function optional(table,query,fn){try{fn(await get(table,query))}catch(e){
 
 const requestedPhoto=new URLSearchParams(location.search).get('photo'); if(requestedPhoto)document.body.dataset.page='photo';
 function localPhotoURL(p){const u=new URL('./index.html',location.href);u.searchParams.set('photo',String(p.id));return u.href}
-function photoURL(p){const u=new URL('https://jubairhosenjunet.github.io/');u.searchParams.set('photo',String(p.id));return u.href}
+function photoURL(p){return new URL('/photographs/'+encodeURIComponent(String(p.id))+'/', 'https://jubairhosenjunet.github.io/').href}
 function action(text,href){const a=el('a',text);a.className='action';a.href=href;return a}
 function meta(key,value){let m=document.querySelector('meta[property="'+key+'"]');if(!m){m=el('meta');m.setAttribute('property',key);document.head.append(m)}m.content=value}
 function namedMeta(key,value){let m=document.querySelector('meta[name="'+key+'"]');if(!m){m=el('meta');m.name=key;document.head.append(m)}m.content=value}
