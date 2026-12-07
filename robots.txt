@@ -5,3 +5,4 @@ Disallow: /connection-test.html
 Disallow: /captcha-test.html
 
 Sitemap: https://jubairhosenjunet.github.io/sitemap.xml
+Sitemap: https://jubairhosenjunet.github.io/sitemap-pages.xml
