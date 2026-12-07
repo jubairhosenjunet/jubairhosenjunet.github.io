@@ -73,3 +73,17 @@ body[data-page=places] #locations{--atlas-bg:#f3f1e8;--atlas-empty:#ded9c9;--atl
 
 /* Unified download selector and compact request dialog */
 .download-menu{position:relative;min-width:min(100%,240px);max-width:100%;color:inherit}.download-menu summary{cursor:pointer;list-style:none;padding:14px 20px;background:#b1a184;color:#151713;border-radius:6px;font-weight:600}.download-menu summary::-webkit-details-marker{display:none}.download-choices{display:grid;gap:6px;padding:8px;border:1px solid var(--border,#7775);border-radius:8px;background:var(--panel);margin-top:6px}.download-choices button{text-align:left;width:100%;white-space:normal}.license-modal{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:24px;background:var(--panel,#151713);color:var(--ink,inherit);border:1px solid var(--border,#7775);border-radius:14px}.license-modal::backdrop{background:#0009}.license-modal h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:12px 0}.license-close{display:block;margin-left:auto}.license-modal .license-form{gap:10px}.license-modal .license-form textarea{min-height:64px}
+
+/* Phase 07 mobile download layout fix */
+.license-modal{scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel)}
+.license-modal .license-form label{margin:0;gap:5px}
+.license-modal .license-form{gap:12px}
+@media(max-width:700px){
+ #photopage .actions>.download-menu{grid-column:1/-1;width:100%;min-width:0;max-width:none;box-sizing:border-box}
+ #photopage .download-menu summary{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;box-sizing:border-box;padding:12px 16px}
+ #photopage .download-choices{width:100%;min-width:0;box-sizing:border-box}
+ #photopage .download-choices button{min-height:44px;padding:10px 12px;font-size:14px;line-height:1.45;box-sizing:border-box;overflow-wrap:break-word}
+ #photopage .actions>.photo-license,#photopage .actions>.photo-license+button{grid-column:1/-1;width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px}
+ .license-modal{padding:16px;max-height:85dvh;max-width:calc(100% - 24px)}
+ .license-modal .license-form input,.license-modal .license-form textarea{font-size:16px}
+}
