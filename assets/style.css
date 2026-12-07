@@ -93,3 +93,18 @@ body[data-page=places] #locations{--atlas-bg:#f3f1e8;--atlas-empty:#ded9c9;--atl
 
 /* Studio Pro visual refinements */
 #filters{gap:8px}#filters input,#filters select,#filters button{min-height:40px;padding:8px 12px;font-size:14px}.artwork-meta{overflow-wrap:anywhere}.photo-editorial{gap:clamp(16px,3vw,40px);margin-bottom:28px}.photo-info .actions{margin-top:16px;gap:8px}.photo-info .artwork-meta{margin-block:16px}.photo-info .artwork-meta p{margin:6px 0 12px}@media(min-width:1000px){#filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Compact edition controls: scoped to photo detail only */
+#photopage .photo-info .actions{gap:8px;margin:14px 0;align-items:flex-start}
+#photopage .actions>button,#photopage .actions>a,#photopage .photo-zoom,#photopage .artwork-save{font-size:13px;line-height:1.35;padding:9px 12px;min-height:40px;box-sizing:border-box}
+#photopage .download-menu{flex:0 1 100%;width:100%;min-width:0;max-width:340px;box-sizing:border-box}
+#photopage .download-menu summary{font-size:14px;line-height:1.4;min-height:40px;padding:10px 14px;box-sizing:border-box}
+#photopage .download-choices{gap:4px;padding:5px;box-sizing:border-box}
+#photopage .download-choices button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;min-height:44px;padding:9px 10px;font-size:13px;line-height:1.3;box-sizing:border-box}
+#photopage .download-choices button strong{grid-column:1;grid-row:1;font-size:14px;line-height:1.3;margin:0}
+#photopage .download-choices button small{grid-column:1;grid-row:2;font-size:11px;line-height:1.3;letter-spacing:0;text-transform:none;margin:0;color:var(--muted)}
+#photopage .download-choices button span{grid-column:2;grid-row:1/span 2;font-size:13px;line-height:1.3;margin:0;white-space:nowrap}
+#photopage .download-choices button:hover small,#photopage .download-choices button:focus-visible:hover small{color:#302b22}
+#photopage .photo-info .artwork-meta{padding:10px 0;margin:10px 0}
+#photopage .photo-info .artwork-meta p{margin:4px 0 8px}
+@media(max-width:700px){#photopage .download-menu{max-width:none}#photopage .actions>button,#photopage .actions>a,#photopage .download-menu summary{min-height:44px}#photopage .download-choices button{min-height:44px}}
