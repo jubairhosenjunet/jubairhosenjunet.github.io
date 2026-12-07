@@ -87,3 +87,6 @@ body[data-page=places] #locations{--atlas-bg:#f3f1e8;--atlas-empty:#ded9c9;--atl
  .license-modal{padding:16px;max-height:85dvh;max-width:calc(100% - 24px)}
  .license-modal .license-form input,.license-modal .license-form textarea{font-size:16px}
 }
+
+/* JUNET 3.0 artwork tools */
+.artwork-meta{border-top:1px solid var(--p-border_color);padding:1rem 0;overflow-wrap:anywhere}.artwork-meta p{font-size:.8rem}.artwork-save{margin-top:.5rem;font-size:.85rem}.download-choices button strong,.download-choices button small,.download-choices button span{display:block;text-align:left}.download-choices button span{font-weight:600;margin-top:.3rem}.artwork-compare{width:min(92vw,960px);max-height:90dvh;overflow:auto;background:var(--p-background);color:var(--p-foreground);border:1px solid var(--p-border_color);padding:1.2rem}.artwork-compare::backdrop{background:#000a}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}.compare-grid img{width:100%;height: min(45vh,420px);object-fit:contain}.artwork-compare select{max-width:100%;margin:.4rem}body[data-theme=light] .artwork-compare{background:#f5f2e9;color:#22291f}@media(max-width:600px){.compare-grid{grid-template-columns:1fr}.compare-grid img{height:auto;max-height:40vh}}
