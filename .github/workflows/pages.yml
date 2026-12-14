@@ -41,10 +41,13 @@ jobs:
           git rev-parse HEAD
           echo "Website files:"
           ls -lah _site
+          test -f _site/admin.html
+          test -f _site/verify.html
           test -f _site/assets/app.js
           test -f _site/assets/style.css
           test -f _site/googlee323ece2df53d4e7.html
-          python3 -c "import xml.etree.ElementTree as E; E.parse('_site/sitemap.xml')"
+          python3 -c "import xml.etree.ElementTree as E; E.parse('_site/sitemap.xml'); E.parse('_site/sitemap-pages.xml')"
+          test -s _site/sitemap.txt
 
       - uses: actions/upload-pages-artifact@v3
         with:
