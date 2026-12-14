@@ -37,7 +37,7 @@ def generate(rows,locations,path):
         desc=r.get('seo_description') or r.get('description') or f'{title} — photography by Jubair Hosen Junet'+(f' in {district}, Bangladesh.' if district else '.')
         alt=r.get('alt_text') or title; rel=f'photographs/{ident}/index.html'; canonical=SITE+f'photographs/{ident}/'; legacy=SITE+'?photo='+ident
         schema={'@context':'https://schema.org','@type':'ImageObject','name':title,'description':desc,'contentUrl':image,'url':canonical,'creator':{'@type':'Person','name':'Jubair Hosen Junet','@id':SITE+'#person'},'creditText':'Jubair Hosen Junet','copyrightNotice':'© Jubair Hosen Junet. All rights reserved.','@id':canonical+'#image','representativeOfPage':True}
-        metadata=r.get('photo_metadata') or {}
+        schema['license']=SITE+'licensing.html'; metadata=r.get('photo_metadata') or {}
         if isinstance(metadata,dict) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(metadata.get('captured',''))):schema['dateCreated']=metadata['captured']
         if place:schema['contentLocation']={'@type':'Place','name':place}
         schema={'@context':'https://schema.org','@graph':[schema,{'@type':'WebPage','@id':canonical+'#page','url':canonical,'name':title,'description':desc,'primaryImageOfPage':{'@id':canonical+'#image'},'isPartOf':{'@id':SITE+'#website'}},{'@type':'Person','@id':SITE+'#person','name':'Jubair Hosen Junet','url':SITE+'about.html'},{'@type':'WebSite','@id':SITE+'#website','url':SITE,'name':'JUNET','alternateName':'JUNET Photography'}]}
