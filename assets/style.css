@@ -111,3 +111,12 @@ body[data-page=places] #locations{--atlas-bg:#f3f1e8;--atlas-empty:#ded9c9;--atl
 
 .download-choices select{background:var(--surface,#22291f);color:inherit;border:1px solid currentColor;max-width:100%;padding:8px}.junet-photo-information{width:min(680px,92vw);max-height:85vh;overflow:auto;border:1px solid #7776;border-radius:14px;background:#20241e;color:#f0eee5;padding:22px}.junet-photo-information::backdrop{background:#000b}.junet-info-header{display:flex;align-items:center;gap:14px;margin-bottom:24px}.junet-info-header img{width:76px;height:64px;object-fit:cover;border-radius:6px}.junet-info-header h2{font-size:24px;margin:0;flex:1}.junet-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px}.junet-info-grid small,.junet-info-grid strong{display:block;overflow-wrap:anywhere}.junet-info-grid small{opacity:.75;margin-bottom:5px}.photo-info-trigger{align-self:start;padding:8px 12px}body[data-theme=light] .junet-photo-information{background:#f5f3ed;color:#20241e}
 .download-choices select{background:var(--surface,#22291f);color:var(--text,#eeede5);border:1px solid #626b59;min-height:40px;padding:6px 10px;color-scheme:dark}body[data-theme="light"] .download-choices select{background:#fff;color:#151713;color-scheme:light}
+
+/* Foundation: compact archive controls and visible homepage brand. */
+body[data-page=home] header #brandmain{display:block;font-family:Manrope,system-ui,sans-serif;font-size:12px;letter-spacing:.22em;margin:0 0 8px;color:var(--ink);font-weight:700}
+#filters .archive-advanced{grid-column:1/-1;border:1px solid var(--p-border_color);border-radius:6px;padding:10px 12px;min-width:0}
+.archive-advanced summary{cursor:pointer;font-size:13px;font-weight:600;min-height:28px;display:list-item}
+.archive-advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#filters .archive-advanced-grid>*{min-width:0;width:100%;grid-column:auto}
+#filters :focus-visible,.archive-advanced summary:focus-visible{outline:2px solid var(--p-button_color);outline-offset:3px}
+@media(max-width:700px){body[data-page=home] #filters,body[data-page=archive] #filters{grid-template-columns:repeat(2,minmax(0,1fr))}#filters input{grid-column:1/-1}.archive-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#filters input,#filters select,#filters button{min-height:44px;font-size:14px}}
