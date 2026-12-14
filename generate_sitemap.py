@@ -63,5 +63,8 @@ def generate(rows,locations,path):
         e=ET.SubElement(plain,'{'+NS+'}url')
         ET.SubElement(e,'{'+NS+'}loc').text=item.find('{'+NS+'}loc').text
     ET.indent(plain);ET.ElementTree(plain).write(out/'sitemap-pages.xml',encoding='utf-8',xml_declaration=True)
+    # Generate plain-text sitemap
+    urls = [item.find('{'+NS+'}loc').text for item in root]
+    (out/'sitemap.txt').write_text('\n'.join(urls)+'\n', encoding='utf-8')
     print(f'Generated {len(links)} photo pages and {len(groups)} district pages')
 if __name__=='__main__':generate(fetch('photos','id,title,description,image_url,alt_text,location_id,seo_title,seo_description,photo_metadata'),fetch('locations','id,name,district_name'),pathlib.Path(sys.argv[1] if len(sys.argv)>1 else 'sitemap.xml'))
