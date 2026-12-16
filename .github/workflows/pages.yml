@@ -34,6 +34,10 @@ jobs:
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github _site/generate_sitemap.py _site/captcha-test.html _site/connection-test.html _site/README.txt
           python3 generate_sitemap.py _site/sitemap.xml
+          python3 -m pip install Pillow
+          python3 optimize_site.py _site || echo "Display optimization unavailable; original URLs remain usable"
+          test -f _site/assets/optimized-map.js || echo "window.JUNET_DISPLAY_IMAGES={};" > _site/assets/optimized-map.js
+          rm -f _site/optimize_site.py
 
       - name: Verify deployment files
         run: |
