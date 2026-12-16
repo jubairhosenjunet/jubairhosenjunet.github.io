@@ -18,6 +18,7 @@ def fetch(table,fields):
 def esc(v):return html.escape(str(v or ''),quote=True)
 def js(v):return json.dumps(v,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 def image_ok(v):return isinstance(v,str) and v.startswith(BASE+'/storage/v1/object/public/junet-photos/')
+DISTRICT_BN={'dinajpur':'দিনাজপুর','panchagarh':'পঞ্চগড়','sylhet':'সিলেট','moulvibazar':'মৌলভীবাজার','rangpur':'রংপুর'}
 def slug(v):return re.sub(r'[^a-z0-9]+','-',v.lower()).strip('-')
 def page(title,desc,canonical,body,schema,image=None):
     og=(f'<meta property="og:image" content="{esc(image)}"><meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:image:alt" content="{esc(title)}"><meta name="twitter:image" content="{esc(image)}">' if image else '')
@@ -35,18 +36,19 @@ def generate(rows,locations,path):
         if not image_ok(image):continue
         title=r.get('title') or 'Photograph'; l=loc.get(r.get('location_id'),{}); district=l.get('district_name') or ''; place=l.get('name') or ''; ds=slug(district)
         desc=r.get('seo_description') or r.get('description') or f'{title} — photography by Jubair Hosen Junet'+(f' in {district}, Bangladesh.' if district else '.')
-        alt=r.get('alt_text') or title; rel=f'photographs/{ident}/index.html'; canonical=SITE+f'photographs/{ident}/'; legacy=SITE+'?photo='+ident
+        alt=r.get('alt_text') or (title + (' — '+place if place else '') + (' — '+district if district and district!=place else '')); rel=f'photographs/{ident}/index.html'; canonical=SITE+f'photographs/{ident}/'; legacy=SITE+'?photo='+ident
         schema={'@context':'https://schema.org','@type':'ImageObject','name':title,'description':desc,'contentUrl':image,'url':canonical,'creator':{'@type':'Person','name':'Jubair Hosen Junet','@id':SITE+'#person'},'creditText':'Jubair Hosen Junet','copyrightNotice':'© Jubair Hosen Junet. All rights reserved.','@id':canonical+'#image','representativeOfPage':True}
         schema['license']=SITE+'licensing.html'; metadata=r.get('photo_metadata') or {}
         if isinstance(metadata,dict) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(metadata.get('captured',''))):schema['dateCreated']=metadata['captured']
         if place:schema['contentLocation']={'@type':'Place','name':place}
-        schema={'@context':'https://schema.org','@graph':[schema,{'@type':'WebPage','@id':canonical+'#page','url':canonical,'name':title,'description':desc,'primaryImageOfPage':{'@id':canonical+'#image'},'isPartOf':{'@id':SITE+'#website'}},{'@type':'Person','@id':SITE+'#person','name':'Jubair Hosen Junet','url':SITE+'about.html'},{'@type':'WebSite','@id':SITE+'#website','url':SITE,'name':'JUNET','alternateName':'JUNET Photography'}]}
+        schema={'@context':'https://schema.org','@graph':[schema,{'@type':'WebPage','@id':canonical+'#page','url':canonical,'name':title,'description':desc,'primaryImageOfPage':{'@id':canonical+'#image'},'isPartOf':{'@id':SITE+'#website'}},{'@type':'Person','@id':SITE+'#person','name':'Jubair Hosen Junet','alternateName':['Junet','Jubair Hosen','জুবায়ের হোসেন জুনেট','জুনেট'],'url':SITE+'about.html'},{'@type':'WebSite','@id':SITE+'#website','url':SITE,'name':'JUNET','alternateName':'JUNET Photography'}]}
         body=f'<article><h1>{esc(title)}</h1><p>Photography by <a href="/about.html">Jubair Hosen Junet</a></p><figure><img src="{esc(image)}" alt="{esc(alt)}" decoding="async" fetchpriority="high"><figcaption>{esc(place)}</figcaption></figure><p>{esc(r.get("description") or desc)}</p><p><a href="{esc(legacy)}">Open interactive photograph · editions &amp; photo information</a></p></article>'
         if ds:body+=f'<p><a href="/districts/{ds}/">Explore {esc(district)} photography</a></p>';groups.setdefault(ds,(district,[]))[1].append((canonical,title,image,alt))
         write(rel,page(r.get('seo_title') or title+' | JUNET',desc,canonical,body,schema,image));entry(canonical,image);links.append((canonical,title))
     for ds,(district,items) in sorted(groups.items()):
         canonical=SITE+f'districts/{ds}/'; title=f'{district} Photography | JUNET'; desc=f'Explore published photographs from {district}, Bangladesh, by Jubair Hosen Junet.'
-        body=f'<h1>{esc(district)} photography</h1><p>{esc(desc)}</p><div class="seo-grid">'+''.join(f'<article><a href="{esc(u)}"><img loading="lazy" decoding="async" src="{esc(im)}" alt="{esc(a)}"><h2>{esc(t)}</h2></a></article>' for u,t,im,a in items)+'</div>'
+        bn=DISTRICT_BN.get(ds,''); bilingual=f'<p lang="bn">{esc(bn)} জেলার আলোকচিত্র — জুবায়ের হোসেন জুনেট।</p>' if bn else ''
+        body=f'<h1>{esc(district)} photography</h1><p>{esc(desc)}</p>{bilingual}<div class="seo-grid">'+''.join(f'<article><a href="{esc(u)}"><img loading="lazy" decoding="async" src="{esc(im)}" alt="{esc(a)}"><h2>{esc(t)}</h2></a></article>' for u,t,im,a in items)+'</div>'
         write(f'districts/{ds}/index.html',page(title,desc,canonical,body,{'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':canonical,'description':desc,'about':{'@type':'Place','name':district+', Bangladesh'},'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'url':u,'name':t} for i,(u,t,im,a) in enumerate(items,1)]}}));entry(canonical)
     canonical=SITE+'discover/'; body='<h1>Discover the photographic archive</h1><h2>Districts</h2><ul>'+''.join(f'<li><a href="/districts/{ds}/">{esc(d)}</a></li>' for ds,(d,_) in sorted(groups.items()))+'</ul><h2>Photographs</h2><ul>'+''.join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for u,t in links)+'</ul>'
     write('discover/index.html',page('Photography archive | JUNET','Browse published photographs and district collections.',canonical,body,{'@context':'https://schema.org','@type':'CollectionPage','url':canonical}));entry(canonical)
