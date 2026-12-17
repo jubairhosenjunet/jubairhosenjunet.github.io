@@ -193,3 +193,20 @@ body[data-page=home] #gallery .photo img{border-radius:0}
 body[data-page=home]>#about{background:#171717;color:#f5f5f5}
 body[data-page=home]>#about h2,body[data-page=home]>#about small,body[data-page=home]>#about #namebn,body[data-page=home]>#about .about-role{color:#f5f5f5}
 @media(max-width:700px){body[data-page=home] .signature-stage:has(#hero img) .signature-copy{position:relative;background:#171717;padding:28px 20px 32px}body[data-page=home] header #headline{font-size:clamp(34px,9vw,50px)}body[data-page=home] #gallery{columns:1}body[data-page=home] #sitebar #navlinks{gap:6px}}
+/* Phase 19B — monochrome artwork, restrained editorial typography. */
+body[data-page=home] #sitebar{padding:5px 4%;background:#fff;color:#171717;border-color:#e5e5e5}
+body[data-page=home] #sitebar nav{min-height:48px}
+body[data-page=home] #sitebar #navlinks a{color:#242424}
+body[data-page=home] #theme{border:0;border-radius:50%;width:40px;min-height:40px;padding:0;background:transparent;color:#171717;font-size:19px;box-shadow:none}
+body[data-page=home] #theme::after{content:none}
+body[data-page=home] .signature-stage{background:#cecece;color:#171717;max-width:1536px;margin:auto;overflow:hidden}
+body[data-page=home]>header:not([hidden]) #hero img{width:100%;height:auto;max-height:none;aspect-ratio:4/3;object-fit:contain}
+body[data-page=home] .signature-stage:has(#hero img) .signature-copy{position:absolute;inset:9% auto auto 5%;width:55%;max-width:650px;padding:0;background:none;color:#171717}
+body[data-page=home] header #identity{color:#303030;font-size:clamp(8px,.8vw,11px);letter-spacing:.12em;text-wrap:initial}
+body[data-page=home] header #headline{color:#171717;font-size:clamp(30px,3.7vw,58px);max-width:600px;text-wrap:initial;line-height:1.08;margin:12px 0}
+body[data-page=home] header #tagline{color:#303030;font-size:clamp(12px,1.1vw,16px);margin-bottom:16px}
+body[data-page=home] header .primary-link{background:#171717;color:white;padding:11px 18px;font-size:12px}
+body[data-page=home]>#archive{padding:clamp(30px,4vw,60px) 5%}
+body[data-page=home] #archive>h2{font-size:clamp(30px,3.4vw,48px)}
+body[data-page=home] #filters input,body[data-page=home] #filters select{border:1px solid #8886;border-radius:3px;background:var(--surface);color:var(--ink)}
+@media(max-width:700px){body[data-page=home] .signature-stage:has(#hero img) .signature-copy{position:relative;inset:auto;width:100%;max-width:none;padding:24px 20px;background:var(--surface);color:var(--ink)}body[data-page=home] header #headline,body[data-page=home] header #identity,body[data-page=home] header #tagline{color:var(--ink)}body[data-page=home] header #headline{font-size:34px}body[data-page=home] #sitebar #theme{width:40px}body[data-page=home] #sitebar #menu{color:#171717}}
