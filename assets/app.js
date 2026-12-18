@@ -1,7 +1,22 @@
 const base='https://puualzkivohhjtriociv.supabase.co', key='sb_publishable_0xaSM-r1Tqo4VXFr6-A-gw_2cMk544Y';
 const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
-function url(v){try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:null}catch{return null}}
-function applyHomeCover(s){const h=$('hero');if(!h)return;const desktop=url(s.home_cover_desktop),mobile=url(s.home_cover_mobile);if(!desktop)return;const n=new Image();n.alt='JUNET cover photograph';n.decoding='async';n.fetchPriority='high';const mq=matchMedia('(max-width: 700px)');const load=()=>{const candidate=mq.matches&&mobile?mobile:desktop;const next=new Image();next.alt=n.alt;next.decoding='async';next.fetchPriority='high';next.onload=()=>{if((mq.matches&&mobile?mobile:desktop)!==candidate)return;h.replaceChildren(next);h.classList.remove('cover-load-error');socialImage(desktop,n.alt)};next.src=candidate};load();mq.addEventListener('change',load);}
+function url(v){if(typeof v!=='string'||!v.trim())return null;try{const u=new URL(v,document.baseURI);if(!/^https?:$/.test(u.protocol))return null;if(!/^https?:\/\//i.test(v)&&!(u.origin===location.origin&&u.pathname.startsWith('/assets/optimized/')))return null;return u.href}catch{return null}}
+function applyHomeCover(s){
+ const h=$('hero'),stage=h?.closest('.signature-stage');if(!h||!stage)return;
+ const focal=(v,fallback)=>v===null||v===undefined||v===''?fallback:Math.max(0,Math.min(100,Number.isFinite(Number(v))?Number(v):fallback));
+ stage.style.setProperty('--cover-desktop-y',focal(s.home_cover_desktop_y,65)+'%');
+ stage.style.setProperty('--cover-mobile-y',focal(s.home_cover_mobile_y,50)+'%');
+ stage.dataset.coverTone=s.home_cover_text_tone==='light'?'light':'dark';
+ const desktop=url(s.home_cover_desktop),mobile=desktop?url(s.home_cover_mobile):null;
+ const bundled=new URL('assets/monochrome-cover.webp?v=phase22',document.baseURI).href;
+ const mq=matchMedia('(max-width: 700px)');let generation=0;
+ async function load(){const ticket=++generation;const sources=[...new Set([mq.matches&&mobile,desktop,bundled].filter(Boolean))];
+ for(const candidate of sources){const next=new Image();next.alt=candidate===bundled?'A solitary figure in a misty river landscape':'JUNET cover photograph';next.decoding='async';next.fetchPriority='high';next.src=candidate;
+ try{await next.decode()}catch{continue}if(ticket!==generation)return;
+ next.width=next.naturalWidth;next.height=next.naturalHeight;stage.dataset.cover=candidate===bundled?'monochrome':'custom';h.replaceChildren(next);socialImage(candidate,next.alt);return;}
+ }
+ if(desktop){load();mq.addEventListener('change',load)}
+}
 function coverImage(src){const n=img(src,'JUNET cover photograph',false);n.dataset.source=src;return n}
 function displayImage(src,alt,lazy=true,sizes='(max-width: 700px) 45vw, 30vw'){const m=window.JUNET_DISPLAY_IMAGES?.[src];const n=img(m?.src||src,alt,lazy);n.dataset.source=src;if(m){n.sizes=sizes;n.srcset=m.srcset;n.width=m.width;n.height=m.height;n.addEventListener('error',()=>{n.removeAttribute('srcset');n.src=url(src)},{once:true})}return n}
 function img(src,alt,lazy=true){const n=el('img');n.alt=alt||'';n.decoding='async';n.loading=lazy?'lazy':'eager';if(!lazy)n.fetchPriority='high';n.src=url(src);return n}

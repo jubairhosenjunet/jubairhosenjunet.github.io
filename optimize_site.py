@@ -21,12 +21,11 @@ def build(out):
                     variants.append([f'/assets/optimized/{name}',width])
                 result={'width':w,'height':h,'src':variants[min(1,len(variants)-1)][0],'srcset':', '.join(f'{u} {n}w' for u,n in variants)};mapping[src]=result;return result
         except Exception as e: print('Display optimization skipped:',type(e).__name__);return None
-    req=urllib.request.Request(BASE+'/rest/v1/site_settings?select=content&id=eq.1',headers={'apikey':KEY})
-    with urllib.request.urlopen(req,timeout=20) as r: settings=json.load(r)
-    cover=(settings[0].get('content') or {}).get('cover_url') if settings else None
+    # Homepage cover is owned exclusively by Studio's home_cover_* settings.
+    # Never overwrite the bundled artwork or re-encode a dedicated cover.
     bios=fetch('biography','id,title,content,image_url,sort_order');bios.sort(key=lambda r:r.get('sort_order') or 0)
     bio=next((r for r in bios if image_ok(r.get('image_url')) and r.get('content')),next((r for r in bios if r.get('content')),bios[0] if bios else {}))
-    portrait=bio.get('image_url'); optimize(cover);optimize(portrait)
+    portrait=bio.get('image_url'); optimize(portrait)
     for r in fetch('photos','id,image_url,photo_metadata'):
         m=r.get('photo_metadata') or {}; src=r.get('image_url')
         if not (m.get('gallery_source')==src and image_ok(m.get('gallery_url'))):optimize(src)
@@ -36,8 +35,6 @@ def build(out):
         return f'<img src="{e(m["src"])}" srcset="{e(m["srcset"])}" sizes="{sizes}" width="{m["width"]}" height="{m["height"]}" data-source="{e(src)}" alt="{e(alt)}" decoding="async" loading="{"lazy" if lazy else "eager"}"'+('' if lazy else ' fetchpriority="high"')+'>'
     for name in ('index.html','about.html'):
         p=out/name;s=p.read_text();
-        if name=='index.html' and (t:=tag(cover,'Cover photograph','90vw',False)):
-            s=re.sub(r'(<div class="hero" id="hero">).*?(</div>)',lambda m:m[1]+t+m[2],s,count=1,flags=re.S)
         if t:=tag(portrait,'Portrait of Jubair Hosen Junet (জুবায়ের হোসেন জুনেট), photographer and cinematographer','(max-width: 700px) 90vw, 35vw',True):
             s=re.sub(r'(<figure class="about-figure" id="portrait">)\s*<img[^>]*>',lambda m:m[1]+t,s,count=1)
         p.write_text(s)
