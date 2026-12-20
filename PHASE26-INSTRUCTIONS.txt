@@ -1,0 +1,9 @@
+JUNET Phase 26 — Photographic Room Preview + Phase 25 performance
+
+Review JUNET-Phase26-Room-Preview.html locally before publishing. It opens a standalone room simulation; you can also choose a local photo. Nothing is uploaded.
+
+After approval, extract this ZIP. In the existing GitHub repository root replace index.html and optimize_site.py; in assets/ replace app.js and style.css and add interiors.webp. Preserve the assets folder structure. Do not upload this ZIP itself and do not delete any other repository files. Commit the five files together and wait for the GitHub Pages workflow to succeed. No Supabase, Studio, or database changes required. This package includes Phase 25 so do not apply the old Phase 25 ZIP afterward.
+
+After deployment, open a gallery photograph and select View in room. Test Living room, Art gallery, Bedroom, Office; frame, lighting, mat, scale, expand and close on desktop and mobile. The room backgrounds are AI-generated photographic simulations (not actual rooms), compressed as a WebP sprite; artwork itself uses the unchanged existing public display photo URL, not the private original. Scene/scale are illustrative rather than physical measurements.
+
+Validation: JS syntax and simulated DOM control tests passed; local Chromium could not launch, so visual rendering and the live deployment have not been verified. Do not deploy without preview approval. No live files were modified.
